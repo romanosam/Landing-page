@@ -9,6 +9,8 @@ Landing page responsiva de um restaurante fictício, feita com HTML, CSS e JavaS
 
 **Demonstração online:** https://romanosam.github.io/Landing-page/ (ativa depois de habilitar o GitHub Pages em *Settings > Pages*, a partir da branch principal e da pasta raiz).
 
+![Prévia da landing page Devora](docs/preview.png)
+
 ## O que tem na página
 
 - **Menu fixo** que destaca a seção visível e ganha sombra ao rolar.
