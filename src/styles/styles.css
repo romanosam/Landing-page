@@ -54,6 +54,16 @@ section {
     background-color: var(--color-primary-3);
 }
 
+a.btn-default {
+    color: var(--color-neutral-1);
+    text-decoration: none;
+}
+
+#navbar a.btn-default,
+#mobile_menu a.btn-default {
+    font-size: 0.83rem;
+}
+
 .social-media-buttons {
     display: flex;
     gap: 18px;

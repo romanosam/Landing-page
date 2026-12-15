@@ -16,7 +16,7 @@
     margin-top: 5%;
 }
 #cta .title {
-    font-size: 5rem;
+    font-size: clamp(2.75rem, 3.8vw, 5rem);
     font-weight: 700;
     color: var(--color-neutral-1);
     line-height: 1.2;
@@ -33,10 +33,9 @@
 }
 
 #banner img {
-    max-width: 200%; /* Adjust this value to reduce the image size */
-    height: fit-content; /* Maintain aspect ratio */
-   height: 200%;
-    object-fit: cover; /* Ensure the image covers the container */
+    display: block;
+    width: 100%;
+    height: auto;
 }
 .shape {
     position: absolute;
@@ -56,10 +55,12 @@
 
 #cta_buttons {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 16px 24px;
     align-items: center;
 }
 #cta_buttons a {
+    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -111,4 +112,8 @@
     #cta .title {
         font-size: 2.5rem;
     }
+}
+
+#phone_button .btn-default {
+    font-size: 1rem;
 }
