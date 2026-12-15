@@ -1,14 +1,19 @@
 $(document).ready(function() {
     // Função para alternar o menu mobile
     $('#mobile_btn').on('click', function () {
-        $('#mobile_menu').toggleClass('active');
+        const aberto = $('#mobile_menu').toggleClass('active').hasClass('active');
         $('#mobile_btn i').toggleClass('fa-bars fa-x');
+        $(this).attr({
+            'aria-expanded': aberto,
+            'aria-label': aberto ? 'Fechar menu' : 'Abrir menu'
+        });
     });
 
     // Adicionado: Fecha o menu mobile ao clicar em um item da lista
     $('#mobile_nav_list .nav-item a').on('click', function () {
         $('#mobile_menu').removeClass('active');
         $('#mobile_btn i').removeClass('fa-x').addClass('fa-bars');
+        $('#mobile_btn').attr({ 'aria-expanded': false, 'aria-label': 'Abrir menu' });
 
         // Remove a classe 'active' de todos os itens de navegação
         $('#mobile_nav_list .nav-item').removeClass('active');
