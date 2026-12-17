@@ -25,14 +25,64 @@ header.scrolled {
     gap: 24px;
 }
 
-#nav_logo {
+/* ---------- Marca (logo + nome) ---------- */
+.brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-primary-6);
+    gap: 12px;
     text-decoration: none;
+    color: var(--text);
+}
+
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(240, 138, 0, .35);
+    transition: transform .4s var(--ease);
+}
+
+.brand:hover .brand-mark {
+    transform: rotate(-8deg) scale(1.05);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.brand-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: -.01em;
+    background: linear-gradient(90deg, var(--text) 0%, var(--text) 55%, #f08a00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.brand-tagline {
+    margin-top: 4px;
+    font-size: .62rem;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-accent-text);
+}
+
+@media screen and (max-width: 450px) {
+    .brand-name {
+        font-size: 1.5rem;
+    }
+
+    .brand-tagline {
+        font-size: .55rem;
+        letter-spacing: .14em;
+    }
 }
 
 #nav_list {
@@ -119,8 +169,8 @@ header.scrolled {
     }
 }
 
-@media screen and (max-width: 340px) {
-    #nav_logo span {
+@media screen and (max-width: 360px) {
+    #nav_logo .brand-tagline {
         display: none;
     }
 }

@@ -3,7 +3,7 @@
  * Arquivos do site usam "rede primeiro" (sempre a versão mais nova quando há conexão);
  * fontes e ícones de CDN usam "cache primeiro".
  */
-const CACHE_VERSION = 'devora-v3';
+const CACHE_VERSION = 'devora-v4';
 
 const PRECACHE = [
     './',
@@ -24,6 +24,7 @@ const PRECACHE = [
     'src/images/chef.webp',
     'src/images/avatar.webp',
     'src/images/wave.svg',
+    'src/images/logo.svg',
     'src/images/dish-bowl-frango.webp',
     'src/images/dish-sanduiche.webp',
     'src/images/dish-bowl-verde.webp',
