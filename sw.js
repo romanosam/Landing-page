@@ -1,9 +1,9 @@
 /*
  * Service worker: guarda os arquivos do site para que ele abra mesmo sem internet.
- * Estratégia "stale-while-revalidate": responde do cache e atualiza em segundo plano.
- * Troque CACHE_VERSION sempre que publicar mudanças grandes.
+ * Arquivos do site usam "rede primeiro" (sempre a versão mais nova quando há conexão);
+ * fontes e ícones de CDN usam "cache primeiro".
  */
-const CACHE_VERSION = 'devora-v2';
+const CACHE_VERSION = 'devora-v3';
 
 const PRECACHE = [
     './',
@@ -47,17 +47,35 @@ self.addEventListener('fetch', (event) => {
     const { request } = event;
     if (request.method !== 'GET') return;
 
+    const sameOrigin = new URL(request.url).origin === self.location.origin;
+
     event.respondWith(
         caches.open(CACHE_VERSION).then(async (cache) => {
-            const cached = await cache.match(request);
-            const network = fetch(request)
-                .then((response) => {
-                    // Guarda respostas válidas, inclusive fontes e ícones de CDN (respostas "opaque")
-                    if (response.ok || response.type === 'opaque') cache.put(request, response.clone());
+            if (sameOrigin) {
+                // Arquivos do próprio site: rede primeiro, para que uma nova versão publicada
+                // apareça na hora; o cache só é usado quando não há internet.
+                try {
+                    const response = await fetch(request);
+                    if (response.ok) cache.put(request, response.clone());
                     return response;
-                })
-                .catch(() => cached || (request.mode === 'navigate' ? cache.match('index.html') : undefined) || Response.error());
-            return cached || network;
+                } catch (e) {
+                    const cached = await cache.match(request, { ignoreSearch: true });
+                    if (cached) return cached;
+                    if (request.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
+                    return Response.error();
+                }
+            }
+
+            // Fontes e ícones de CDN mudam pouco: cache primeiro, rede como reserva.
+            const cached = await cache.match(request);
+            if (cached) return cached;
+            try {
+                const response = await fetch(request);
+                if (response.ok || response.type === 'opaque') cache.put(request, response.clone());
+                return response;
+            } catch (e) {
+                return Response.error();
+            }
         })
     );
 });
