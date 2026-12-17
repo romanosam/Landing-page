@@ -1,30 +1,20 @@
+/* ==========================================================
+   Depoimentos
+   ========================================================== */
 #testimonials {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 48px;
+    justify-content: center;
+    gap: 64px;
 }
 
 #testimonial_chef {
-    max-width: 420px;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 28px;
-    background-color: #ffe8b4;
+    max-width: 380px;
     padding: 20px;
-    border-radius: 20px;
-    box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
-    transition: box-shadow .3s ease;
-
-}
-.testimonial-chef-img {
-    width: 100%;
-    height: auto;
-    border-radius: 20px;
-    box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
-    object-fit: cover;
+    border-radius: var(--radius-l);
+    background: var(--bg-soft);
+    box-shadow: var(--shadow);
 }
 
 #testimonials_content {
@@ -32,126 +22,80 @@
     max-width: 600px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 8px;
 }
 
 #feedbacks {
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    max-height: 400px;
-    overflow-y: auto;
-    padding-right: 8px;
-
+    gap: 20px;
+    margin-top: 24px;
 }
 
 .feedback {
     display: flex;
+    align-items: center;
     gap: 18px;
-    background-color: var(--color-neutral-0);
-    padding: 18px;
-    border-radius: 12px;
-    box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    box-shadow: var(--shadow);
     transition: box-shadow .3s ease;
+}
 
+.feedback:hover {
+    box-shadow: var(--shadow-hover);
 }
 
 .feedback-avatar {
+    flex-shrink: 0;
     width: 72px;
     height: 72px;
     border-radius: 50%;
+    object-fit: cover;
 }
 
-.feedback-content p:first-child {
-    font-size: 1.2rem;
+.feedback-content figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font-size: 1.1rem;
     font-weight: 600;
-    color: var(--color-neutral-1);
-    margin-bottom: 4px;
 }
 
-.feedback-content p:last-child {
-    font-size: 1rem;
-    font-weight: 400;
-    color: #1d1d1d80;
-    line-height: 1.5;
-    margin-bottom: 8px;
-    
+.stars {
+    color: var(--color-primary-6);
+    letter-spacing: 2px;
 }
 
-.feedback-content span {
-    color: #e9a209;
-    font-weight: 600;
-    font-size: 1rem;
-    margin-top: 8px;
-    display: inline-block;
+.feedback-content blockquote {
+    color: var(--text-muted);
+}
 
-}
-.feedback:hover {
-    box-shadow: 0px 0px 12px 8px rgba(0, 0, 0, 0.1);
-}
 @media screen and (max-width: 1170px) {
     #testimonials {
         flex-direction: column;
-        align-items: center;
         text-align: center;
+        gap: 32px;
     }
 
     #testimonial_chef {
-        max-width: 80%;
-        width: 80%;
-        align-items: center;
-        box-shadow: none;
-        transition:cubic-bezier(0.165, 0.84, 0.44, 1);
-        padding: 12px;
-        gap: 12px;
-        box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
-        flex-grow: initial;
-    }
-
-    #testimonials_content {
-        max-width: 100%;
-        width: 100%;
-        gap: 18px;
-
-    }
-
-    #feedbacks {
-        max-height: none;
+        max-width: 300px;
     }
 
     .feedback {
-        flex-direction: row;
-        align-items:center;
-        text-align: center;
-        gap: 12px;
-        padding: 12px;
-        box-shadow: none;
-        transition: none;
-
+        text-align: left;
     }
-
-    .feedback-avatar {
-        width: 100px;
-        height: 100px;
-    }
-
-    .feedback-content p:last-child {
-        margin-bottom: 0px;
-    }
-    #section-tittle {
-        text-align: center;
-        font-size: 2rem;
-        margin-bottom: 12px;
-        color: var(--color-primary-6);
-        width: 100%;
-
-}
-    .section-title {
-        font-size: 1.25rem;
-        width: 100%;
-        text-align: center;
-        color: var(--color-primary-6);
-
-    }    
 }
 
+@media screen and (max-width: 450px) {
+    .feedback {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .feedback-content figcaption {
+        justify-content: center;
+    }
+}

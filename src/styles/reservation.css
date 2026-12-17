@@ -1,0 +1,142 @@
+/* ==========================================================
+   Formulário de reserva
+   ========================================================== */
+#reservation {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    align-items: center;
+}
+
+#reservation_intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#reservation_intro p:last-child {
+    color: var(--text-muted);
+}
+
+#reservation_intro a {
+    color: var(--color-accent-text);
+    font-weight: 600;
+}
+
+#reservation_form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px;
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr .8fr;
+    gap: 16px;
+}
+
+.field label {
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+.optional {
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-s);
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--color-primary-6);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary-5) 30%, transparent);
+}
+
+.field [aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.field-error {
+    min-height: 1.2em;
+    font-size: .85rem;
+    color: var(--danger);
+}
+
+.field-error:empty {
+    min-height: 0;
+}
+
+#res_notes_count {
+    text-align: right;
+}
+
+#reservation_result {
+    padding: 16px;
+    border-radius: var(--radius-m);
+    border: 1.5px solid var(--success);
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+}
+
+#reservation_result h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--success);
+    margin-bottom: 6px;
+}
+
+#reservation_result .btn-default {
+    margin-top: 12px;
+}
+
+@media screen and (max-width: 1000px) {
+    #reservation {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    #reservation_intro {
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    #reservation_form {
+        padding: 20px;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .field-row .field:first-child {
+        grid-column: 1 / -1;
+    }
+}

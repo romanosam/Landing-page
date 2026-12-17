@@ -1,0 +1,14 @@
+{
+    "name": "Devora | Restaurante",
+    "short_name": "Devora",
+    "description": "Cardápio, pedidos e reservas do restaurante Devora (projeto de portfólio).",
+    "lang": "pt-BR",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#fff9ea",
+    "theme_color": "#ffcb45",
+    "icons": [
+        { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    ]
+}
