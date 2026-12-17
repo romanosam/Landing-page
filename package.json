@@ -1,0 +1,17 @@
+{
+  "name": "devora-landing-page",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Landing page de restaurante em HTML, CSS e JavaScript puro, com testes automatizados.",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "lint:html": "html-validate index.html",
+    "test": "playwright test",
+    "check": "npm run lint:html && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "html-validate": "^10.17.1"
+  },
+  "license": "MIT"
+}
